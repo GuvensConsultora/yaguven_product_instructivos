@@ -39,7 +39,7 @@
 
             <!-- Doble resguardo: además del website_id de la vista, la condición
                  de sitio va acá. CrazyCompras (website 1) no dibuja nada. -->
-            <span id="yaguven_ficha_version" class="d-none" data-version="18.0.2.0.2"
+            <span id="yaguven_ficha_version" class="d-none" data-version="18.0.2.1.0"
                   t-att-data-sitio="website.id"/>
             <t t-if="website.id == 4 and (instr_visib == 'todos' or not website.is_public_user())">
                 <!-- sudo: sólo lectura para mostrar; el modelo de instructivos no da acceso a público -->
@@ -50,13 +50,14 @@
                 <t t-set="ficha_href"
                    t-value="(instr_prod.ficha_tecnica and '/yaguven/producto/%s/ficha-tecnica' % instr_prod.id) or instr_prod.ficha_tecnica_url"/>
                 <t t-set="hay_imagenes" t-value="bool(instr_prod.yaguven_imagenes_descarga())"/>
+                <t t-set="clip_href" t-value="(instr_prod.clip_url or '').strip()"/>
                 <t t-set="url_tiendas" t-value="instr_param.get_param('mosconi.vendedores_url', '/donde-comprar')"/>
                 <t t-set="url_consultar" t-value="instr_param.get_param('yaguven_instructivos.consultar_url', '')"/>
 
                 <div id="yaguven_ficha_bloques" class="o_yaguven_ficha mt-4">
 
                     <!-- 1. Información del producto -->
-                    <section t-if="(actual and (actual.archivo or actual.url)) or historicos or ficha_href or hay_imagenes"
+                    <section t-if="(actual and (actual.archivo or actual.url)) or historicos or ficha_href or hay_imagenes or clip_href"
                              class="o_yaguven_card" aria-labelledby="yaguven_info_titulo">
                         <h2 id="yaguven_info_titulo" class="o_yaguven_card_titulo">Información del producto</h2>
 
@@ -116,6 +117,17 @@
                                 <small>Fotos para uso comercial</small>
                             </div>
                             <a t-attf-href="/yaguven/producto/#{instr_prod.id}/imagenes" class="o_yaguven_btn">
+                                <i class="fa fa-download me-1" aria-hidden="true"/>Descargar
+                            </a>
+                        </div>
+
+                        <div t-if="clip_href" class="o_yaguven_recurso o_yaguven_fila">
+                            <i class="fa fa-film o_yaguven_icono" aria-hidden="true"/>
+                            <div class="o_yaguven_copy">
+                                <strong>Clips</strong>
+                                <small>Video para redes y plataformas de venta</small>
+                            </div>
+                            <a t-att-href="clip_href" class="o_yaguven_btn" target="_blank" rel="noopener" download="">
                                 <i class="fa fa-download me-1" aria-hidden="true"/>Descargar
                             </a>
                         </div>

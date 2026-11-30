@@ -20,6 +20,12 @@
                             <field name="ficha_tecnica_url" widget="url"/>
                         </group>
                     </group>
+                    <!-- Clip de video: sólo link al FTP. Vacío = no se muestra. -->
+                    <group string="Clip">
+                        <group>
+                            <field name="clip_url" widget="url"/>
+                        </group>
+                    </group>
                     <separator string="Instructivos de armado"/>
                     <field name="instructivo_ids">
                         <list editable="bottom" default_order="es_actual desc, sequence, lote_num desc">

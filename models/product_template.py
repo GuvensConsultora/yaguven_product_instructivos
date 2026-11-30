@@ -39,6 +39,15 @@ class ProductTemplate(models.Model):
         help="Link público a la ficha técnica. Se usa si no hay PDF cargado.",
     )
 
+    # Clip de video para vendedores (Mana, 30/11). Sólo link: los videos viven
+    # en el FTP de Mosconi y no se suben a Odoo para no llenar el filestore.
+    # Vacío = la web no muestra el renglón.
+    clip_url = fields.Char(
+        string="Clip (link)",
+        help="Link público (https) al video del producto en el FTP de Mosconi. "
+             "Se muestra en la ficha web con el botón «Descargar».",
+    )
+
     def yaguven_imagenes_descarga(self):
         """Fotos del producto para el .zip de la web, en bytes y sin repetidas:
         principal, extra del template y las propias de cada variante.
