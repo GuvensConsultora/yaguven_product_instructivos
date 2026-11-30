@@ -39,7 +39,7 @@
 
             <!-- Doble resguardo: además del website_id de la vista, la condición
                  de sitio va acá. CrazyCompras (website 1) no dibuja nada. -->
-            <span id="yaguven_ficha_version" class="d-none" data-version="18.0.2.1.0"
+            <span id="yaguven_ficha_version" class="d-none" data-version="18.0.2.2.0"
                   t-att-data-sitio="website.id"/>
             <t t-if="website.id == 4 and (instr_visib == 'todos' or not website.is_public_user())">
                 <!-- sudo: sólo lectura para mostrar; el modelo de instructivos no da acceso a público -->
@@ -134,7 +134,7 @@
                     </section>
 
                     <!-- 2. ¿Dónde comprar este producto? -->
-                    <section t-if="url_tiendas" class="o_yaguven_card o_yaguven_card_otro">
+                    <section t-if="url_tiendas and instr_prod.mostrar_donde_comprar" class="o_yaguven_card o_yaguven_card_otro">
                         <div class="o_yaguven_fila">
                             <i class="fa fa-shopping-bag o_yaguven_icono" aria-hidden="true"/>
                             <div class="o_yaguven_copy">

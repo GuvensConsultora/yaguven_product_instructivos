@@ -39,6 +39,16 @@ class ProductTemplate(models.Model):
         help="Link público a la ficha técnica. Se usa si no hay PDF cargado.",
     )
 
+    # «¿Dónde comprar este producto?» en la ficha web, activable por producto
+    # (Mana, 25/11). Arranca tildado para no cambiar ninguna ficha al instalar;
+    # el link es el general de Tiendas oficiales (mosconi.vendedores_url).
+    mostrar_donde_comprar = fields.Boolean(
+        string="Mostrar «Dónde comprar»",
+        default=True,
+        help="Si está tildado, la ficha web muestra el bloque «¿Dónde comprar "
+             "este producto?» con el botón a Tiendas oficiales.",
+    )
+
     # Clip de video para vendedores (Mana, 30/11). Sólo link: los videos viven
     # en el FTP de Mosconi y no se suben a Odoo para no llenar el filestore.
     # Vacío = la web no muestra el renglón.

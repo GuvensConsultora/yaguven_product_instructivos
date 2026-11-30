@@ -26,6 +26,11 @@
                             <field name="clip_url" widget="url"/>
                         </group>
                     </group>
+                    <group string="Dónde comprar">
+                        <group>
+                            <field name="mostrar_donde_comprar"/>
+                        </group>
+                    </group>
                     <separator string="Instructivos de armado"/>
                     <field name="instructivo_ids">
                         <list editable="bottom" default_order="es_actual desc, sequence, lote_num desc">
